@@ -1,14 +1,8 @@
 <header>
     <nav>
         <div class="logo">
-            <img src="./DOKLY.svg" alt="">
+            <img src="DOKLY.svg" alt="">
             <h3>Dokly</h3>
-        </div>
-        <div class="categories">
-            <a href="#banner">Inicio</a>
-            <a href="#howItWorks">Cómo funciona</a>
-            <a href="#prices">Precios</a>
-            <a href="#contact">Contacto</a>
         </div>
         <div class="sesion">
             <a class="login" href="https://app.dokly.es/login">Iniciar sesión</a>
@@ -19,6 +13,8 @@
 
 <style>
     header{
+        display: flex;
+        justify-content: center;
         width: 100%;
         border-bottom: 1px solid rgb(201, 201, 201);
         position: fixed;
@@ -27,9 +23,10 @@
         background-color: #F9F9F9;
     }
     nav{
-        width: 1300px;
+        max-width: 1300px;
+        padding: 0 20px;
+        width: 100%;
         height: 80px;
-        justify-self: center;
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -45,24 +42,11 @@
             }
         }
 
-        .categories{
-            display: flex;
-            flex-direction: row;
-            width: 60%;
-            justify-content: center;
-            gap: 40px;
-            a{
-                text-decoration: none;
-                color: black;
-            }
-
-        }
-
         .sesion{
             display: flex;
             flex-direction: row;
             justify-content: space-evenly;
-            width: 20%;
+            max-width: 20%;
             gap: 30px;
             .login{
                 text-decoration: none;
@@ -75,14 +59,14 @@
                 background-color: #111827;
                 border-radius: 8px;
                 height: 35px;
-                width: 100px;
+                width: 120px;
                 display: flex;
                 justify-content: center;
                 align-items: center;
             }
             .register:hover{
                 transition: .5s;
-                transform: scale(1.2);
+                transform: translateY(-2px);
                 background-color: #1F2937;
                 border: 1px solid #1F2937;
             }
@@ -91,7 +75,7 @@
             }
             .login{
                 height: 35px;
-                width: 120px;
+                width: 130px;
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -100,8 +84,8 @@
             }
             .login:hover{
                 transition: .5s;
-                border: 1px solid rgb(106, 106, 255);
-                transform: scale(1.2);
+                border: 1px solid #1F2937;
+                transform: translateY(-2px);
             }
             .login:not(:hover){
                 transition: .5s;
@@ -110,4 +94,38 @@
 
         }
     }
+
+    @media screen and (max-width: 767px){
+        header{
+            max-width: 100vw;
+        }
+        nav{
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+
+        nav>.sesion{
+            max-width: 100%;
+            gap: 5px;
+        }
+    }
+        
+    @media only screen and (max-width: 1024px){
+        header{
+            max-width: 100vw;
+        }
+        nav{
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+
+        nav>.sesion{
+            max-width: 100%;
+            gap: 5px;
+        }
+        .sesion>a:hover{
+            transform: scale(1);
+        }
+    }
+    
 </style>
